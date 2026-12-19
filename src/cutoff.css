@@ -1,0 +1,612 @@
+.cutoffRow,
+.tripEnd,
+.tripTop,
+.tripTitle,
+.tripInput,
+.tripInput label,
+.tripFacts span,
+.tripTimes,
+.tripPhone,
+.tripTitle strong,
+.tripResult {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.tripBar,
+.tripQuestion,
+.tripEstimates,
+.tripCustom,
+.tripLine,
+.deskTime label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tripBar {
+  background: #eef6f1;
+  border: 1px solid #daeae1;
+  border-radius: 16px;
+  padding: 16px 22px;
+  margin: 22px 0;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.tripQuestion {
+  margin-right: auto;
+}
+.tripQuestion > svg {
+  color: var(--teal);
+  width: 25px;
+  height: 25px;
+}
+.tripQuestion strong {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.tripBar small,
+.deskTime small {
+  display: block;
+  margin-top: 2px;
+}
+.tripEstimates {
+  gap: 6px;
+}
+.tripEstimates button,
+.tripCustom {
+  min-height: 41px;
+  padding: 0 14px;
+  font-size: 14px;
+  background: white;
+  border: 1px solid #ceded5;
+  border-radius: 10px;
+  font-weight: 620;
+  white-space: nowrap;
+}
+.tripEstimates button:hover {
+  border-color: var(--teal);
+}
+.tripEstimates button[aria-pressed='true'] {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+.tripEstimates .clearEstimate {
+  width: 36px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.tripCustom {
+  gap: 4px;
+  padding: 0 11px 0 6px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: text;
+}
+.tripCustom input[type='number'] {
+  font-size: 16px;
+  width: 42px;
+  padding: 6px 0;
+  border: none;
+  appearance: textfield;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 650;
+}
+.tripCustom input::-webkit-inner-spin-button,
+.tripCustom input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.tripCustom:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}
+.tripCustom input:focus-visible {
+  outline: none;
+}
+.tripBar .compareLink {
+  min-height: 40px;
+}
+.tripEstimates button[aria-pressed='true']:hover {
+  color: white;
+}
+.finder .tripBar + .inlineCompare {
+  margin-top: -5px;
+}
+.results > div:has(.tripBar) + .resultHead {
+  margin-top: 20px;
+}
+@media (max-width: 1030px) {
+  .card:has(.tripLine) .cardFoot {
+    order: 1;
+  }
+  .card:has(.tripLine) .noteText {
+    order: 2;
+  }
+}
+.tripBar .estimateHint {
+  flex: 1 0 100%;
+  margin: 0;
+}
+.tripBar:has([aria-invalid='true']) .estimateHint {
+  color: #9e302a;
+}
+.tripLine {
+  grid-column: 1/-1;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  padding: 9px 14px;
+  gap: 5px 12px;
+  border-radius: 10px;
+  background: #eff3f5;
+  color: #345167;
+  font-size: 14px;
+}
+.tripLine.before {
+  color: #045e4d;
+  background: #e9f6ef;
+}
+.tripLine.late,
+.tripLine.tight,
+.tripLine.ended,
+.tripLine.off {
+  color: #81420c;
+  background: #fff3e0;
+}
+.tripLine strong {
+  letter-spacing: -0.01em;
+}
+.tripLine button {
+  margin-left: auto;
+  min-height: 30px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tripLine button svg {
+  width: 14px;
+}
+.deskTime {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.deskTime label {
+  justify-content: space-between;
+}
+.deskTime input[type='number'] {
+  width: 82px;
+}
+.deskTime button {
+  justify-self: start;
+  text-align: left;
+}
+.inlineCompare {
+  scroll-margin: 16px;
+}
+.inlineCompare:focus {
+  outline: none;
+}
+.cutoffView.embedded {
+  padding: 18px 0 24px;
+  min-height: auto;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+.cutoffView.embedded .wrap {
+  max-width: none;
+  width: 95%;
+}
+.embedded .tripTitle h1 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+.embedded .tripTop {
+  margin-bottom: 12px;
+}
+.embeddedService {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.embedded .tripTitle strong {
+  font-size: 14px;
+}
+.embedded .tripTitle strong svg {
+  width: 18px;
+}
+.cutoffRow {
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.cutoffView {
+  background: #f6f6ef;
+  min-height: calc(100vh - 74px);
+  padding: 24px 0 52px;
+}
+.cutoffView .wrap {
+  max-width: 1030px;
+}
+.tripTop {
+  font-size: 14px;
+  margin-bottom: 26px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.tripTitle {
+  align-items: end;
+  flex-wrap: wrap;
+}
+.tripTitle strong {
+  justify-content: start;
+  gap: 8px;
+  color: var(--teal);
+}
+.tripTitle h1 {
+  font-family: var(--display);
+  font-weight: 510;
+  letter-spacing: -0.045em;
+  font-size: clamp(36px, 5vw, 58px);
+  margin-top: 13px;
+  line-height: 1.07;
+}
+.tripTitle label {
+  min-width: 235px;
+}
+.tripLead {
+  margin: 12px 0 4px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.tripNotice {
+  font-size: 14px;
+  color: #815013;
+}
+.tripPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 22px 0;
+}
+.journey {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(18px, 2.2vw, 30px);
+  min-width: 0;
+}
+.tripPick {
+  display: block;
+}
+.tripPick span {
+  color: var(--teal);
+}
+.tripPick select {
+  font-weight: 720;
+  font-size: 18px;
+  margin-top: 6px;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+}
+.tripArea {
+  margin: 6px 0 18px;
+  font-size: 14px;
+}
+.tripInput,
+.tripInput label {
+  flex-wrap: wrap;
+}
+.tripInput label {
+  gap: 8px;
+}
+.tripInput label input[type='number'] {
+  width: 78px;
+  padding: 10px 8px;
+  font-weight: 700;
+}
+.tripInput > div {
+  display: flex;
+  gap: 4px;
+}
+.tripInput button {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  min-height: 40px;
+  min-width: 40px;
+  font-size: 14px;
+}
+.tripInput button[aria-pressed='true'] {
+  color: white;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.tripTimes {
+  margin: 22px 0 16px;
+  border-top: 1px dashed #c7d7cf;
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  gap: 5px;
+}
+.tripTimes div:last-child {
+  text-align: right;
+}
+.tripTimes b {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(22px, 2.5vw, 31px);
+  white-space: nowrap;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+.tripTimes svg {
+  color: #7fa59c;
+}
+.tripResult {
+  background: #edf2f6;
+  color: #2d5266;
+  padding: 16px;
+  border-radius: 14px;
+  align-items: start;
+  justify-content: start;
+}
+.tripResult.before {
+  background: #e1f4eb;
+  color: #005844;
+}
+.tripResult.late,
+.tripResult.tight,
+.tripResult.off,
+.tripResult.ended {
+  background: #fff0d9;
+  color: #854112;
+}
+.tripResult strong {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.tripResult p {
+  color: inherit;
+  font-size: 14px;
+  margin-top: 3px;
+}
+.tripFacts {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.tripFacts b {
+  color: var(--ink);
+}
+.tripPhone {
+  justify-content: start;
+  color: var(--teal);
+  font-weight: 700;
+  gap: 7px;
+  margin-top: 12px;
+}
+.tripEnd {
+  gap: 26px;
+}
+.tripEnd h3 {
+  margin-bottom: 6px;
+}
+.tripEnd p:last-child {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.onPaper {
+  display: none;
+}
+@media (max-width: 760px) {
+  .tripPair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .tripTitle label,
+  .tripEnd button {
+    width: 100%;
+  }
+  .tripEnd {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .tripTop {
+    margin-bottom: 18px;
+  }
+  .tripTitle h1 {
+    margin-top: 8px;
+  }
+  .tripPick select {
+    font-size: 16px;
+  }
+}
+.accessReview {
+  padding: 22px;
+  margin: 0 0 20px;
+}
+@media (max-width: 1000px) {
+  .tripBar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 6px;
+    padding: 14px;
+  }
+  .tripEstimates,
+  .tripBar .estimateHint {
+    grid-column: 1/-1;
+  }
+  .tripBar .compareLink {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .tripEstimates button:not(.clearEstimate),
+  .tripCustom {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 6px;
+  }
+  .tripBar .tripQuestion {
+    gap: 8px;
+  }
+  .tripQuestion strong {
+    font-size: 15px;
+  }
+  .tripLine {
+    gap: 4px 8px;
+  }
+  .cutoffView.embedded .wrap {
+    width: 92%;
+  }
+}
+@media (max-width: 540px) {
+  .tripBar {
+    padding: 13px 10px;
+    margin: 14px 0;
+  }
+  .tripBar .tripQuestion > svg,
+  .tripBar .compareLink svg {
+    display: none;
+  }
+  .tripBar .compareLink {
+    font-size: 13px;
+    max-width: 100px;
+    text-align: right;
+  }
+  .tripEstimates {
+    gap: 4px;
+  }
+  .tripEstimates button,
+  .tripCustom {
+    font-size: 12px;
+    min-height: 42px;
+  }
+  .tripEstimates .clearEstimate {
+    width: 24px;
+  }
+  .tripQuestion small,
+  .tripBar .estimateHint {
+    font-size: 12px;
+  }
+  .tripLine {
+    position: relative;
+    padding: 12px;
+    font-size: 13px;
+  }
+  .tripLine strong {
+    flex-basis: 100%;
+  }
+  .tripLine button {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+  }
+  .tripLine button svg {
+    display: none;
+  }
+  .tripLine:has(button) span {
+    max-width: calc(100% - 90px);
+  }
+}
+@media (max-width: 365px) {
+  .tripEstimates button:not(.clearEstimate),
+  .tripCustom {
+    padding: 0 3px;
+  }
+  .tripCustom input[type='number'] {
+    width: 32px;
+  }
+}
+.accessReview p {
+  margin-top: 5px;
+}
+.accessFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 15px;
+  margin: 14px 0;
+}
+.accessFields label {
+  min-width: 0;
+}
+.accessFields select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+@media (max-width: 620px) {
+  .accessFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  .finder:has(.embedded) > :not(.results),
+  .results:has(.embedded) > :not(:has(.embedded)),
+  .results:has(.embedded) .tripBar {
+    display: none;
+  }
+  .cutoffView.embedded {
+    padding: 0;
+  }
+  .cutoffView.embedded .wrap {
+    width: 100%;
+  }
+  body:has(.cutoffView) footer {
+    display: none;
+  }
+  body:has(.cutoffView) header,
+  .cutoffView button,
+  .cutoffView label,
+  .tripInput,
+  .tripLead {
+    display: none;
+  }
+  .onPaper {
+    display: block;
+    font-size: 16px;
+  }
+  .cutoffView {
+    background: white;
+    padding: 0;
+    min-height: auto;
+  }
+  .cutoffView .wrap {
+    width: 100%;
+  }
+  .tripPair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .journey {
+    padding: 12px;
+    break-inside: avoid;
+  }
+  .tripTitle h1 {
+    font-size: 28px;
+  }
+  .tripTimes b {
+    font-size: 20px;
+  }
+  .tripResult {
+    padding: 8px;
+    border: 1px solid #999;
+  }
+  .tripResult strong {
+    font-size: 16px;
+  }
+  .tripTop {
+    margin-bottom: 10px;
+  }
+  .tripFacts {
+    font-size: 13px;
+  }
+}

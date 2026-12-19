@@ -1,0 +1,102 @@
+.checkVisit {
+  border-block: 1px solid var(--border);
+  padding: 16px 0;
+  text-align: left;
+}
+.checkVisit > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 660;
+  font-size: 15px;
+}
+.checkVisit > div:first-child svg {
+  color: var(--teal);
+  width: 21px;
+}
+.checkVisit p {
+  font-size: 13px;
+  margin: 6px 0 12px;
+}
+.checkVisit .btn {
+  min-height: 37px;
+}
+.visitAction {
+  border-radius: 12px;
+  color: #00695c;
+  padding: 14px;
+  justify-content: flex-start;
+  font-size: 15px;
+  background: #e5f3ef;
+}
+.visitAction svg:last-child {
+  margin-left: auto;
+}
+.visitAction:hover {
+  background: #e5f3ef;
+}
+.staffHero {
+  background: #123e39;
+  color: #fff;
+}
+.staffHero p,
+.staffHero .eyebrow {
+  color: #ceede5;
+}
+.staffHero .btn {
+  background: white;
+  border-color: white;
+  color: #06493f;
+}
+.staffHero .btn:hover:not(:disabled) {
+  background: #e5f3ef;
+  color: #06493f;
+  border-color: #e5f3ef;
+}
+.staffCard {
+  padding: 22px 24px;
+}
+.cityTitle > .line,
+footer .space {
+  flex-wrap: wrap;
+}
+.city .cell:hover:not(:disabled) {
+  color: #06493f;
+}
+.city .cityTitle > .line .btn {
+  padding-inline: 12px;
+}
+.boardRows .boardNote {
+  margin-top: 6px;
+}
+
+dialog.wide .stack {
+  gap: 14px;
+}
+dialog.wide .report {
+  background: #f2f8f6;
+  gap: 6px;
+  line-height: 1.38;
+}
+dialog.wide .report .space {
+  margin-bottom: 6px;
+}
+dialog.wide .option {
+  padding: 11px 3px;
+}
+.dialogHead {
+  background: white;
+  position: sticky;
+  top: -26px;
+  margin-top: -22px;
+  padding: 22px 0 12px;
+  margin-bottom: 6px;
+  z-index: 2;
+}
+@media (max-width: 640px) {
+  .dialogHead {
+    top: -20px;
+    margin-top: -18px;
+    padding-top: 18px;
+  }
+}

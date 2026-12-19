@@ -1,0 +1,6 @@
+node_modules/
+demo-state.json*
+*.log
+.env
+.env.*
+previews/
