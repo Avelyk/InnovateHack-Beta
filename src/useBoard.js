@@ -69,17 +69,25 @@ export function useBoard(notify, publicOnly = false) {
   }
   useEffect(() => {
     refresh()
-    const events = new EventSource('/api/events')
-    events.onmessage = refresh
-    events.onopen = refresh
-    events.onerror = () => setOnline(false)
+    const isLocal = ['localhost', '127.0.0.1']
+  .includes(window.location.hostname)
+
+const events = isLocal
+  ? new EventSource('/api/events')
+  : null
+
+if (events) {
+  events.onmessage = refresh
+  events.onopen = refresh
+  events.onerror = () => setOnline(false)
+}
     const timer = setInterval(() => {
       setTime(Date.now())
     }, 5000)
     const polling = setInterval(refresh, MIN / 2)
     window.addEventListener('online', refresh)
     return () => {
-      events.close()
+      events?.close()
       clearInterval(timer)
       clearInterval(polling)
       window.removeEventListener('online', refresh)
