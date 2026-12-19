@@ -23,7 +23,7 @@ import {
 import { facilities, services, clock, labels, MIN, closeTime } from './model.mjs'
 import { scheduleGap } from './trip.mjs'
 import { Badge, Modal, age, icons, Call } from './ui'
-import { request } from './useBoard'
+import { request, isLocal } from './useBoard'
 import { summarize, metrics, checks, csvReport, turnaround } from './operations.mjs'
 
 export function CityLogin({ close, done }) {
@@ -49,20 +49,20 @@ export function CityLogin({ close, done }) {
           </div>
         </div>
         <label>
-          City demo PIN
+          {isLocal() ? 'City demo PIN' : 'Demo access code'}
           <input
             type="password"
             required
             autoComplete="off"
-            inputMode="numeric"
-            maxLength="4"
+            inputMode={isLocal() ? 'numeric' : 'text'}
+            maxLength={isLocal() ? 4 : 128}
             value={pin}
             onChange={(e) => setPin(e.target.value)}
-            placeholder="Enter 4 digits"
+            placeholder={isLocal() ? 'Enter 4 digits' : 'Enter team access code'}
           />
         </label>
         <div className="notice">
-          Use <b>7310</b> for the local demo. All service reports are simulated.
+          {isLocal() ? <>Use <b>7310</b> for the local demo. All service reports are simulated.</> : 'Use the city demo access code from your team. All service reports are simulated.'}
         </div>
         {error && (
           <p className="error" role="alert">

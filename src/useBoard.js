@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { applyUpdate, MIN } from './model.mjs'
 
+export const isLocal = () => ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+
 export async function request(path, body) {
   const r = await fetch(
     '/api/' + path,
@@ -8,8 +10,13 @@ export async function request(path, body) {
       ? { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }
       : {},
   )
-  const result = await r.json()
-  if (!r.ok) throw Object.assign(Error(result.error), { code: r.status })
+  let result
+  try {
+    result = await r.json()
+  } catch {
+    throw Object.assign(Error('The API returned an invalid response. Please retry.'), { code: r.ok ? 502 : r.status })
+  }
+  if (!r.ok) throw Object.assign(Error(result.error || 'Request failed.'), { code: r.status })
   return result
 }
 
@@ -22,20 +29,24 @@ export function useBoard(notify, publicOnly = false) {
   )
   const queue = useRef(pending)
   const busy = useRef(false)
+  const generation = useRef(0)
   function persist(items) {
     queue.current = items
     localStorage.setItem('pending', JSON.stringify(items))
     setPending(items)
   }
   function accept(snapshot) {
+    generation.current++
     setOnline(true)
     setSnap({ ...snapshot, received: Date.now() })
   }
   async function refresh() {
+    const version = ++generation.current
     try {
-      accept(await request(publicOnly ? 'display' : 'status'))
+      const next = await request(publicOnly ? 'display' : 'status')
+      if (version === generation.current) accept(next)
     } catch {
-      setOnline(false)
+      if (version === generation.current) setOnline(false)
     }
   }
   async function flush() {
@@ -49,7 +60,7 @@ export function useBoard(notify, publicOnly = false) {
           persist(queue.current.slice(1))
           notify('Published to the demo board')
         } catch (error) {
-          if (!error.code) {
+          if (!error.code || error.code >= 500 || error.code === 429) {
             setOnline(false)
             notify('Saved locally. Will retry when connected.')
             break
@@ -69,22 +80,18 @@ export function useBoard(notify, publicOnly = false) {
   }
   useEffect(() => {
     refresh()
-    const isLocal = ['localhost', '127.0.0.1']
-  .includes(window.location.hostname)
-
-const events = isLocal
-  ? new EventSource('/api/events')
-  : null
-
-if (events) {
-  events.onmessage = refresh
-  events.onopen = refresh
-  events.onerror = () => setOnline(false)
-}
+    // Vercel functions are request-scoped; poll shared database state instead.
+    // Keep the existing local SSE behavior.
+    const events = isLocal() ? new EventSource('/api/events') : null
+    if (events) {
+      events.onmessage = refresh
+      events.onopen = refresh
+      events.onerror = () => setOnline(false)
+    }
     const timer = setInterval(() => {
       setTime(Date.now())
     }, 5000)
-    const polling = setInterval(refresh, MIN / 2)
+    const polling = setInterval(refresh, isLocal() ? MIN / 2 : 10000)
     window.addEventListener('online', refresh)
     return () => {
       events?.close()

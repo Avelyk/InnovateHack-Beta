@@ -13,7 +13,7 @@ import { services, facilities, draft, status, closeTime, clock, labels, MIN } fr
 import { Modal, icons, Badge, langs, age } from './ui'
 import { checks } from './operations.mjs'
 import { BellRing, ShieldCheck } from 'lucide-react'
-import { request } from './useBoard'
+import { request, isLocal } from './useBoard'
 import ShiftHandoff from './ShiftHandoff'
 
 export function Login({ close, done, pending }) {
@@ -37,7 +37,7 @@ export function Login({ close, done, pending }) {
           <div>
             <b>Front desk</b>
             <p>
-              Update one facility and respond to the City Health Office. Changes reach all local tabs.
+              Update one facility and respond to the City Health Office. Changes reach other connected demo browsers.
             </p>
           </div>
         </div>
@@ -52,20 +52,20 @@ export function Login({ close, done, pending }) {
           </select>
         </label>
         <label>
-          Demo PIN
+          {isLocal() ? 'Demo PIN' : 'Demo access code'}
           <input
             autoComplete="off"
             type="password"
-            inputMode="numeric"
+            inputMode={isLocal() ? 'numeric' : 'text'}
             required
-            placeholder="Enter 4 digits"
-            maxLength="4"
+            placeholder={isLocal() ? 'Enter 4 digits' : 'Enter team access code'}
+            maxLength={isLocal() ? 4 : 128}
             value={pin}
             onChange={(e) => setPin(e.target.value)}
           />
         </label>
         <div className="notice">
-          Use <b>2468</b> for the local demo. Use sample information only.
+          {isLocal() ? <>Use <b>2468</b> for the local demo. Use sample information only.</> : 'Use the staff demo access code from your team. Sample information only.'}
         </div>
         {error && (
           <div className="error" role="alert">

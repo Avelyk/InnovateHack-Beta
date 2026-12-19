@@ -1,1 +1,2 @@
-export { default } from './status.js'
+import { route } from '../cloud/handler.mjs'
+export default route('display')
